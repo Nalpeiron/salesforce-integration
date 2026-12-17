@@ -3,7 +3,6 @@
     <fullName>Software_Entitlement__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <description>This is the software entitlement to which the attribute is related. Once set, this should never be changed.</description>
-    <externalId>false</externalId>
     <inlineHelpText>This is the software entitlement to which the attribute is related.</inlineHelpText>
     <label>Software Entitlement</label>
     <lookupFilter>

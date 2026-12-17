@@ -9,12 +9,18 @@ public class UpsertRecordsActionTest {
     @IsTest
     private static void testDefaultBehavior(){
         
-// Create an Account to link with Software_Entitlement
+        // Create an Account to link with Software_Entitlement
         Account testAccount = new Account(
             Name = 'Test Account',
-            Z2CustomerID__c = 'Test'
+            NGPCustomerID__c = 'Test'
         );
         insert testAccount;
+
+        // Create Product
+        NGPProduct__c testProduct = new NGPProduct__c(
+            Name = 'Test Product'
+        );
+        insert testProduct;
         
         
         List<UpsertRecordsAction.UpsertRequest> requests = new List<UpsertRecordsAction.UpsertRequest>();
@@ -25,29 +31,29 @@ public class UpsertRecordsActionTest {
 
         softwareEntitlements.add(new Software_Entitlement__c(
             Account__c = testAccount.Id,
+            NGPProduct__c = testProduct.Id,
             Entitlement_Type__c = 'Single',
-            Offering__c = 'TEST',
-            Entitlement_Seat_Count__c = 2
+            Seat_Count__c = 2
         ));
+        
         softwareEntitlements.add(new Software_Entitlement__c(
             Account__c = testAccount.Id,
+            NGPProduct__c = testProduct.Id,
             Entitlement_Type__c = 'Single',
-            Offering__c = 'TEST',
-            Entitlement_Seat_Count__c = 2
+            Seat_Count__c = 2
         ));
 
         entmnts.records = softwareEntitlements;
         requests.add(entmnts);
 
         
-// Create a Software Entitlement record linked to the newly created Account
+        // Create a Software Entitlement record linked to the newly created Account
         Software_Entitlement__c se = new Software_Entitlement__c(
             Account__c = testAccount.Id,
+            NGPProduct__c = testProduct.Id,
             Entitlement_Type__c = 'Single',
-            Offering__c = 'TEST',
-            Entitlement_Seat_Count__c = 2
+            Seat_Count__c = 2
         );
-        
         
         
         List<UpsertRecordsAction.UpsertResult> results = UpsertRecordsAction.upsertRecords(requests);
@@ -59,18 +65,24 @@ public class UpsertRecordsActionTest {
     @IsTest
     private static void testUpsertUsingExternalIdKey(){
         
-// Create an Account to link with Software_Entitlement
+        // Create an Account to link with Software_Entitlement
         Account testAccount = new Account(
             Name = 'Test Account',
-            Z2CustomerID__c = 'Test'
+            NGPCustomerID__c = 'Test'
         );
         insert testAccount;
+
+        // Create Product
+        NGPProduct__c testProduct = new NGPProduct__c(
+            Name = 'Test Product'
+        );
+        insert testProduct;
         
-     Software_Entitlement__c testSoftwareEntitlement = new Software_Entitlement__c(
+        Software_Entitlement__c testSoftwareEntitlement = new Software_Entitlement__c(
             Account__c = testAccount.Id,
+            NGPProduct__c = testProduct.Id,
             Entitlement_Type__c = 'Single',
-            Offering__c = 'TEST',
-            Entitlement_Seat_Count__c = 2
+            Seat_Count__c = 2
         );
 
 
@@ -80,14 +92,16 @@ public class UpsertRecordsActionTest {
 
                 
         List<Software_Entitlement__c> softwareEntitlements = new List<Software_Entitlement__c>();
+        
         // Add existing single we already created
         softwareEntitlements.add(testSoftwareEntitlement);
+        
         // Create new software entitlement to add
         softwareEntitlements.add(new Software_Entitlement__c(
             Account__c = testAccount.Id,
+            NGPProduct__c = testProduct.Id,
             Entitlement_Type__c = 'Single',
-            Offering__c = 'TEST',
-            Entitlement_Seat_Count__c = 2
+            Seat_Count__c = 2
         ));
         
         entmnts.records = softwareEntitlements;

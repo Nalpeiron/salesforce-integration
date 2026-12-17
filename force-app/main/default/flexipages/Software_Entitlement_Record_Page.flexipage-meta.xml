@@ -38,6 +38,10 @@
                     <value>false</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
+                    <name>hideSlackAction</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
                     <name>numVisibleActions</name>
                     <value>8</value>
                 </componentInstanceProperties>
@@ -54,20 +58,10 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Name</fieldItem>
-                <identifier>RecordNameField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>required</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Offering__c</fieldItem>
-                <identifier>RecordOffering_cField</identifier>
+                <fieldItem>Record.NGPProduct__c</fieldItem>
+                <identifier>RecordNGPProduct__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -76,8 +70,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Entitlement_Seat_Count__c</fieldItem>
-                <identifier>RecordEntitlement_Seat_Count_cField</identifier>
+                <fieldItem>Record.Offering__c</fieldItem>
+                <identifier>RecordOfferingLookup__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -94,17 +88,10 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Integration_Error_Occurred__c</fieldItem>
-                <identifier>RecordIntegration_Error_Occurred_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Integration_Error_Occurred__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
-                    </criteria>
-                </visibilityRule>
+                <fieldItem>Record.Seats_Used__c</fieldItem>
+                <identifier>RecordSeats_Used__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -113,8 +100,78 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Customer_Portal_URL__c</fieldItem>
-                <identifier>RecordPortal_URL__cField</identifier>
+                <fieldItem>Record.Seat_Count__c</fieldItem>
+                <identifier>RecordSeat_Count__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Activation_Date__c</fieldItem>
+                <identifier>RecordActivation_Date__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Expiry_Date__c</fieldItem>
+                <identifier>RecordExpiry_Date__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Status__c</fieldItem>
+                <identifier>RecordStatus__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NGPCustomerID__c</fieldItem>
+                <identifier>RecordNGPCustomerID__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Seats_Available__c</fieldItem>
+                <identifier>RecordSeats_Available__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Customer_Portal__c</fieldItem>
+                <identifier>RecordCustomer_Portal__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.SKU__c</fieldItem>
+                <identifier>RecordSKUFormula__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-8573111f-8ae2-4380-ba58-b3e1f104ae03</name>
@@ -125,7 +182,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>required</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Entitlement_Type__c</fieldItem>
                 <identifier>RecordEntitlement_Type_cField</identifier>
@@ -418,7 +475,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>flowName</name>
-                    <value>Software_Entitlement_View_and_Manage_Activations</value>
+                    <value>Zentitle_View_and_Manage_Activations</value>
                 </componentInstanceProperties>
                 <componentName>flowruntime:interview</componentName>
                 <identifier>flowruntime_interview</identifier>
@@ -476,6 +533,10 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Tabs</value>
+                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>Facet-3eb32dae-599a-4af9-83e4-680cc14fd34d</value>
@@ -599,6 +660,10 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Tabs</value>
+                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>sidebartabs</value>

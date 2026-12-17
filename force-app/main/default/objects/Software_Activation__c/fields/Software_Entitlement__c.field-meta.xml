@@ -3,7 +3,6 @@
     <fullName>Software_Entitlement__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <description>This is the relationship to connect the activation to the entitlement.</description>
-    <externalId>false</externalId>
     <inlineHelpText>This is the Software Entitlement the activation was created for.</inlineHelpText>
     <label>Software Entitlement</label>
     <referenceTo>Software_Entitlement__c</referenceTo>

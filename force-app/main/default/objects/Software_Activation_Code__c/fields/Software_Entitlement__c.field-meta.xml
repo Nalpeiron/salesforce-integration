@@ -3,7 +3,6 @@
     <fullName>Software_Entitlement__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <description>This is the Software Entitlement the Activation code is tied to. Once set it should never be changed.</description>
-    <externalId>false</externalId>
     <inlineHelpText>This is the Software Entitlement the Activation code is tied to.</inlineHelpText>
     <label>Software Entitlement</label>
     <referenceTo>Software_Entitlement__c</referenceTo>

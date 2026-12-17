@@ -1,0 +1,83 @@
+<template>
+  <lightning-card class="custom-card">
+
+    <div class="zg-body">
+
+      <!-- ============================================================
+           UNIFIED HEADER (logo + new button)
+           ============================================================ -->
+      <div class="header-row slds-p-around_small">
+        <img 
+          src="https://media.nalpeiron.com/sf/zengain-for-light-background.svg"
+          alt="Zengain"
+          class="header-image"
+        />
+
+        <div class="header-actions">
+          <c-btn-n-g-p-customer
+            record-id={recordId}
+            ngp-customer-id={ngpCustomerId}
+            app="zengain">
+          </c-btn-n-g-p-customer>
+        </div>
+      </div>
+
+      <!-- ======== COLUMN TOGGLES ======== -->
+      <template if:true={allColumns}>
+        <div class="slds-p-around_small">
+          <template for:each={allColumns} for:item="col">
+            <lightning-input
+              type="checkbox"
+              label={col.label}
+              name={col.fieldName}
+              checked={col.visible}
+              onchange={handleColumnToggle}
+              key={col.fieldName}>
+            </lightning-input>
+          </template>
+        </div>
+      </template>
+
+      <!-- ======== RECORDS ======== -->
+      <template if:true={hasRecords}>
+        <template if:false={renderAsHtml}>
+          <lightning-datatable
+            key-field={keyField}
+            data={displayedRecords}
+            columns={visibleColumns}
+            hide-checkbox-column={hideCheckboxes}>
+          </lightning-datatable>
+        </template>
+
+        <template if:true={renderAsHtml}>
+          <div class="html-scroll-wrapper" style={computedHeight}>
+            <template for:each={displayedRecords} for:item="record">
+              <div key={record.Id}>
+                <div class="signal-row slds-box slds-m-bottom_small">
+                  <div class="signal-wrapper" data-id={record.Id} lwc:dom="manual"></div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </template>
+      </template>
+
+      <!-- ======== NO RECORDS ======== -->
+      <template if:false={hasRecords}>
+        <p class="no-records-message">No records found.</p>
+      </template>
+
+      <!-- ======== PAGINATION ======== -->
+      <template if:true={showPagination}>
+        <div class="slds-m-top_medium slds-grid slds-grid_align-spread">
+          <lightning-button label="Previous" onclick={handlePrevious} disabled={isFirstPage}></lightning-button>
+          <div class="slds-text-align_center slds-p-horizontal_small">
+            Page {currentPage} of {totalPages}
+          </div>
+          <lightning-button label="Next" onclick={handleNext} disabled={isLastPage}></lightning-button>
+        </div>
+      </template>
+
+    </div>
+  </lightning-card>
+</template>

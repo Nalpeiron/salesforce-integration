@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Expiry_Date_For_Perpetual_License</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Expiry_Date__c)),
+    NOT(ISBLANK(Offering__c)),
+    ISPICKVAL(
+        Offering__r.License_Type__c,
+        &quot;perpetual&quot;
+    )
+)</errorConditionFormula>
+    <errorMessage>The expiry date cannot be set for a perpetual license.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,33 @@
+.ngp-native-button {
+    color: white;
+    font-weight: 400;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    border-radius: 0.25rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.ngp-native-button.zentitle-btn {
+    background-color: #7CC63A;
+}
+
+.ngp-native-button.zengain-btn {
+    background-color: #FE8100;
+}
+
+.ngp-native-button.zenmeter-btn {
+    background-color: #1789FF;
+}
+
+
+.ngp-native-button:hover {
+    background-color: #666666;
+}
+
+.ngp-native-button:disabled {
+	display: none;
+}

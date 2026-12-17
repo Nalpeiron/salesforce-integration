@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Offering_Product_Match</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Offering__c)),
+    NOT(ISBLANK(NGPProduct__c)),
+    Offering__r.NGPProductID__c &lt;&gt;
+    NGPProduct__r.NGP_ProductID__c
+)</errorConditionFormula>
+    <errorDisplayField>Offering__c</errorDisplayField>
+    <errorMessage>The selected Offering does not belong to the Product associated with this Software Entitlement.</errorMessage>
+</ValidationRule>

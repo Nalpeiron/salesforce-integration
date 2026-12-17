@@ -1,0 +1,30 @@
+.ngp-native-button {
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.ngp-native-button:hover {
+    opacity: 0.9;
+}
+
+.zentitle-btn {
+    background-color: #7CC63A;
+}
+
+.zengain-btn {
+    background-color: #2e844a;
+}
+
+.zenmeter-btn {
+    background-color: #8e44ad;
+}
+
+.default-btn {
+    background-color: #54698d;
+}

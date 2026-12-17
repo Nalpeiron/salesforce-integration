@@ -1,0 +1,65 @@
+.signal-row {
+  background-color: white;
+  border-radius: 0.25rem;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.signal-wrapper {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #333;
+}
+
+.signal-wrapper h1,
+.signal-wrapper h2,
+.signal-wrapper h3 {
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+.signal-wrapper p {
+  margin: 0.25rem 0;
+}
+
+.header-space {
+  background-color: #ffffff;
+  padding: 0px;
+  border-bottom: 1px #e0e0e0;
+  border-radius: 0.25rem 0.25rem 0 0;
+  min-height: 2rem;
+}
+
+.logo-wrapper {
+  flex-shrink: 0;
+}
+
+.logo-img {
+  width: 160px;
+  height: auto;
+  padding-left: 18px;
+}
+
+.header-content {
+  padding-right: 1rem;
+}
+
+.custom-button {
+  background-color: #FE7600;
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.custom-button:hover {
+  background-color: #e86600;
+}
+
+.html-scroll-wrapper {
+  padding-top: 0;
+}

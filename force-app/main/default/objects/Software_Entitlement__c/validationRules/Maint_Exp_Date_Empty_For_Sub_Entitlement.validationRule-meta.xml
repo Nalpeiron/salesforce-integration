@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Maint_Exp_Date_Empty_For_Sub_Entitlement</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Maintenance_Expiry_Date__c)),
+    ISPICKVAL(Entitlement_Type__c, &quot;Single&quot;)
+)</errorConditionFormula>
+    <errorMessage>Maintenance expiry date cannot be set on a subscription entitlement</errorMessage>
+</ValidationRule>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>63.0</apiVersion>
+  <isExposed>true</isExposed>
+  <targets>
+    <target>lightning__FlowScreen</target>
+  </targets>
+  <targetConfigs>
+    <targetConfig targets="lightning__FlowScreen">
+      <property name="recordsJson" type="String" label="Records (JSON)" required="true" default="[]" />
+      <property name="selectedFields" type="String" label="Selected Fields (comma-separated)" />
+      <property name="renderAsHtml" type="Boolean" label="Render as HTML blocks?" default="true" />
+      <property name="keyField" type="String" label="Key Field" default="Id" />
+      <property name="title" type="String" label="(Deprecated) Table Title" default=""/>
+      <property name="pageSize" type="Integer" label="Page Size" default="10" />
+      <property name="currentPage" type="Integer" label="Current Page" default="1" />
+      <property name="totalCount" type="Integer" label="Total Record Count" />
+      <property name="hideCheckboxes" type="Boolean" label="Hide Checkboxes" default="true" />
+      <property name="pageChangeOutput" type="Integer" label="Page Change Output" role="outputOnly" />
+      <property name="maxHeight" type="String" label="Max Height (e.g. 400px or 60vh)" default="400px" />
+      <property name="ngpCustomerId" type="String" label="NGPCustomerID__c (Parent Account)" />
+	  <property name="zgCustomerId" type="String" description="Deprecated – retained for Flow compatibility" />
+	  <property name="ngpContactId" type="String" label="NGPContactID__c (Parent Account)" />
+	  <property name="zgContactId" type="String" description="Deprecated – retained for Flow compatibility" />
+    </targetConfig>
+  </targetConfigs>
+</LightningComponentBundle>

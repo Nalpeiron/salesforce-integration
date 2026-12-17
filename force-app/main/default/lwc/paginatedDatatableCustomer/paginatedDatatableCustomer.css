@@ -1,0 +1,94 @@
+.header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 6px;     /* unified baseline */
+    padding-right: 6px;    /* unified baseline */
+    padding-top: 4px;      /* balances vertical alignment */
+    padding-bottom: 4px;
+}
+
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+
+.header-image {
+    height: 28px;
+    width: auto;
+    padding-left: 12px;    /* unified across all apps */
+    margin-top: 2px;       /* fixes Zengain vertical drift */
+}
+
+
+/* Existing Zengain styles preserved */
+.signal-row {
+  background-color: white;
+  border-radius: 0.25rem;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.signal-wrapper {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #333;
+}
+
+.signal-wrapper h1,
+.signal-wrapper h2,
+.signal-wrapper h3 {
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+.signal-wrapper p {
+  margin: 0.25rem 0;
+}
+
+.zg-body {
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 5px;
+}
+
+.html-scroll-wrapper {
+    padding-top: 0;
+    overflow-y: auto;
+}
+
+:host lightning-card .slds-card__header { display: none !important; }
+
+/* Datatable resizer enhancements */
+:host .slds-resizable__handle {
+    width: 8px !important;
+    background-color: #c8c8c8 !important;
+    opacity: 1 !important;
+    border-left: 1px solid #a0a0a0 !important;
+    cursor: col-resize !important;
+}
+
+:host .slds-resizable__handle:hover {
+    background-color: #8e8e8e !important;
+}
+
+:host .slds-resizable__divider {
+    border-right: 1px solid #b0b0b0 !important;
+}
+
+:host .slds-th {
+    min-width: 80px !important;
+    max-width: 600px !important;
+}
+
+:host .slds-th__action {
+    padding-right: 0 !important;
+}
+
+.no-records-message {
+    padding-left: 20px;     /* aligns with logo padding-left */
+    padding-top: 8px;       /* matches repeater vertical spacing */
+    color: #666;            /* same tone as repeaters */
+}

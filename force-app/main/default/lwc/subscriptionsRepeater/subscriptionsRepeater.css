@@ -1,0 +1,127 @@
+/* ============================================================
+   HEADER LAYOUT (Logo + Button)
+   ============================================================ */
+
+.header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.header-image {
+    height: 28px;
+    width: auto;
+    padding-left: 18px;
+    margin: 0;
+}
+
+/* ============================================================
+   TABLE SCROLL AREA
+   ============================================================ */
+
+.table-scroll {
+    overflow-y: auto;
+    overflow-x: auto; /* REQUIRED for column resizing */
+    padding-right: 0.25rem;
+}
+
+/* Allow table to grow horizontally when columns expand */
+.table-scroll table {
+    width: max-content; /* REQUIRED for column resizing */
+}
+
+/* ============================================================
+   TABLE BASE
+   ============================================================ */
+
+.slds-table {
+    table-layout: auto;
+}
+
+.row-line {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* ============================================================
+   HEADER — STICKY + RESIZABLE
+   ============================================================ */
+
+.sticky-header th {
+    position: sticky;
+    top: 0;
+    background: #F3F3F3;
+    z-index: 2;
+    cursor: col-resize;
+
+    /* REQUIRED for column resizing */
+    position: relative;
+}
+
+.header-cell {
+    font-weight: 600;
+    color: #2E2E2E;
+}
+
+/* Wrapper should NOT be positioned */
+.th-wrapper {
+    padding-right: 6px; /* space for resizer */
+}
+
+/* ============================================================
+   SORT ICONS
+   ============================================================ */
+
+.sort-icons {
+    margin-left: 6px;
+    font-size: 12px;
+    user-select: none;
+}
+
+.sort-up,
+.sort-down {
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+/* ============================================================
+   RESIZER
+   ============================================================ */
+
+.resizer {
+    width: 1px;
+    background-color: #000;
+    cursor: col-resize;
+
+    /* Position relative to the <th> */
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+
+    z-index: 3;
+}
+
+.resizer:hover {
+    background-color: #000;
+}
+
+/* Column width constraints */
+th {
+    min-width: 80px;
+    max-width: 600px;
+}
+
+/* ============================================================
+   NO RECORDS MESSAGE
+   ============================================================ */
+
+.no-records-message {
+    padding-left: 30px;
+    padding-top: 30px;
+    color: #666;
+}

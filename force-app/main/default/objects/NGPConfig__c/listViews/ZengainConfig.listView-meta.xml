@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZengainConfig</fullName>
+    <columns>NAME</columns>
+    <columns>ZenmeterAutocreateAccount__c</columns>
+    <columns>ZenmeterAutocreateContact__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>BaseURL__c</columns>
+    <columns>OBJECT_ID</columns>
+    <filterScope>Mine</filterScope>
+    <label>ZengainConfig</label>
+</ListView>

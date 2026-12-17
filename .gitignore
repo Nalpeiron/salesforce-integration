@@ -24,6 +24,9 @@ yarn-error.log*
 # Dependency directories
 node_modules/
 
+# ApexPMD cache
+.pmdCache
+
 # Eslint cache
 .eslintcache
 
@@ -39,7 +42,8 @@ $RECYCLE.BIN/
 # Local environment variables
 .env
 
-# Python Salesforce Functions
-**/__pycache__/
-**/.venv/
-**/venv/
+# Original unmanaged package retrieval
+/NGPSalesforce/
+
+# Additional environment files
+.env.*

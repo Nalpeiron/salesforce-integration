@@ -1,0 +1,90 @@
+<template>
+  <template if:true={zentitleEnabled}>
+    <lightning-card>
+
+        <div class="slds-p-around_small header-row">
+            <img 
+                src={logoUrl}
+                alt={app}
+                class="header-image"
+            />
+
+           <div class="header-actions">
+    <div class="slds-m-right_small">
+        <c-btn-create-entitlement
+            app={app}
+            record-id={recordId}
+            ngp-customer-id={ngpCustomerId}>
+        </c-btn-create-entitlement>
+    </div>
+
+    <c-btn-n-g-p-customer
+        app={app}
+        ngp-customer-id={ngpCustomerId}
+        record-id={recordId}>
+    </c-btn-n-g-p-customer>
+</div>
+        </div>
+
+        <div class="table-scroll" style={computedScrollStyle}>
+
+            <template if:true={rows.length}>
+                <table class="slds-table slds-table_cell-buffer">
+                    <thead class="sticky-header">
+                        <tr>
+                            <template for:each={columns} for:item="col">
+                                <th key={col.fieldName}
+                                    class="header-cell th-wrapper"
+                                    data-field={col.fieldName}
+                                    style="{getColumnStyle(col.fieldName)}">
+
+                                    <span class="header-label">{col.label}</span>
+
+                                    <span class="sort-icons">
+                                        <span class="sort-up"
+                                              data-field={col.fieldName}
+                                              onclick={sortAsc}>▴</span>
+                                        <span class="sort-down"
+                                              data-field={col.fieldName}
+                                              onclick={sortDesc}>▾</span>
+                                    </span>
+
+                                    <div class="resizer"
+                                         onmousedown={handleResize}
+                                         ondblclick={autoFitColumn}>
+                                    </div>
+                                </th>
+                            </template>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.Id} class="row-line">
+                                <template for:each={columns} for:item="col">
+
+                                    <!-- ⭐ FIXED: computed expression must be quoted ⭐ -->
+                                    <td key={col.fieldName}
+                                        data-field={col.fieldName}
+                                        data-value="{row[col.fieldName]}"
+                                        lwc:dom="manual">
+                                    </td>
+
+                                </template>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+
+            <template if:false={rows.length}>
+                <div class="no-records-message">
+                    No records found.
+                </div>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>
+</template>

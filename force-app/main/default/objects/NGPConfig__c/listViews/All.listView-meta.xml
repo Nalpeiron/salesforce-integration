@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>BaseURL__c</columns>
+    <columns>OBJECT_ID</columns>
+    <columns>ZenmeterAutocreateContact__c</columns>
+    <columns>ZenmeterAutocreateAccount__c</columns>
+    <columns>ZengainEnabled__c</columns>
+    <columns>ZenmeterEnabled__c</columns>
+    <columns>ZentitleEnabled__c</columns>
+    <columns>CreateAllAccountsFromZentitle__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>
